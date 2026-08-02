@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkyEngineX — Ekip Başvurusu</title>
+<meta name="description" content="SkyEngineX ekip başvuru formu. CV yok; ne yaptığını ve hangi alanda ilerlemek istediğini anlat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --obsidian:#0B0C10;
+    --matte:#101015;
+    --panel:#141419;
+    --raise:#1A1A21;
+    --line:#26242E;
+    --line-soft:#1E1D25;
+    --ink:#EDEBF2;
+    --ink-dim:#918DA0;
+    --ink-faint:#5F5B6C;
+    --ametist:#9966CC;
+    --ametist-soft:#C4A6EC;
+    --ametist-wash:rgba(153,102,204,.12);
+    --alert:#E8705F;
+    --r:12px;
+    --skew:-14deg;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--obsidian);
+    background-image:repeating-linear-gradient(135deg,rgba(153,102,204,.028) 0 1px,transparent 1px 26px);
+    color:var(--ink);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:15px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding:0 16px 96px;
+  }
+
+  .wrap{max-width:780px;margin:0 auto;}
+
+  /* progress rail */
+  #rail{
+    position:fixed;top:0;left:0;height:2px;width:0%;
+    background:var(--ametist);
+    box-shadow:0 0 12px rgba(153,102,204,.55);
+    transition:width .25s ease;
+    z-index:50;
+  }
+
+  /* masthead */
+  /* hero */
+  .hero{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    gap:26px;
+    padding:38px 0 34px;
+    border-bottom:1px solid var(--line-soft);
+    margin-bottom:30px;
+  }
+  .mark{
+    width:clamp(110px,21vw,190px);
+    color:var(--ametist);
+    flex-shrink:0;
+    justify-self:end;
+  }
+  .mark svg{display:block;width:100%;height:auto;}
+  .hero h1{
+    font-family:Archivo,sans-serif;
+    font-weight:800;
+    font-size:clamp(38px,9vw,72px);
+    line-height:1;
+    letter-spacing:-.032em;
+    margin:0 0 18px;
+  }
+  /* gradient shimmer — bant metnin üzerinden süpürülür */
+  .shimmer{
+    position:relative;
+    display:inline-block;
+    --gs-base:var(--ametist);
+    --gs-spread:30px;
+    --gs-spread-mid:21.6px;
+    background-color:var(--gs-base);
+    background-repeat:no-repeat;
+    background-size:100% 100%;
+    background-image:linear-gradient(105deg,
+      var(--gs-base) calc(50% - var(--gs-spread)),
+      #B28BDE calc(50% - var(--gs-spread-mid)),
+      #C4A6EC calc(50% + var(--gs-spread-mid) * -0.44),
+      #DCC9F6 calc(50% + var(--gs-spread-mid) * -0.2816),
+      #F3ECFF calc(50% + var(--gs-spread-mid) * -0.088),
+      #FFFFFF calc(50% + var(--gs-spread-mid) * 0.044),
+      #F3ECFF calc(50% + var(--gs-spread-mid) * 0.1936),
+      #C4A6EC calc(50% + var(--gs-spread-mid) * 0.44),
+      #B28BDE calc(50% + var(--gs-spread-mid)),
+      var(--gs-base) calc(50% + var(--gs-spread)));
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .shimmer.plain{
+    background-image:none;
+    -webkit-text-fill-color:var(--ametist);
+  }
+  .hero p{margin:0;color:var(--ink-dim);font-size:15.5px;max-width:56ch;}
+
+  /* sections */
+  .section{
+    background:var(--matte);
+    border:1px solid var(--line-soft);
+    border-radius:var(--r);
+    padding:24px 22px;
+    margin-bottom:14px;
+  }
+  .sec-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px;}
+  .tally{
+    width:26px;height:26px;flex-shrink:0;margin-top:1px;
+    transform:skewX(var(--skew));
+    background:var(--ametist-wash);
+    border:1px solid rgba(153,102,204,.35);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .tally b{
+    transform:skewX(calc(var(--skew) * -1));
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:12px;font-weight:500;color:var(--ametist-soft);
+  }
+  .sec-head h2{
+    font-family:Archivo,sans-serif;font-weight:700;font-size:17px;
+    letter-spacing:-.01em;margin:0 0 3px;
+  }
+  .sec-head p{margin:0;color:var(--ink-dim);font-size:13.5px;}
+
+  /* fields */
+  .field{margin-bottom:16px;}
+  .field:last-child{margin-bottom:0;}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  label.lab{
+    display:block;font-size:13px;font-weight:500;margin-bottom:7px;color:var(--ink);
+  }
+  label.lab .star{color:var(--ametist);margin-left:3px;}
+  label.lab .opt{color:var(--ink-faint);font-weight:400;margin-left:5px;font-size:12px;}
+
+  input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{
+    width:100%;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:9px;
+    padding:11px 13px;
+    font-size:14.5px;
+    color:var(--ink);
+    font-family:inherit;
+    transition:border-color .15s,background .15s;
+  }
+  select{
+    appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23918DA0' stroke-width='1.6'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right 13px center;
+    background-size:11px;
+    padding-right:34px;
+  }
+  textarea{resize:vertical;min-height:104px;line-height:1.6;}
+  ::placeholder{color:#4C4857;}
+  input:focus,select:focus,textarea:focus{
+    outline:none;border-color:var(--ametist);background:var(--raise);
+  }
+  :focus-visible{outline:2px solid var(--ametist-soft);outline-offset:2px;}
+  .invalid input,.invalid textarea,.invalid select{border-color:var(--alert);}
+  .fieldnote{
+    display:none;margin-top:6px;font-size:12.5px;color:var(--alert);
+  }
+  .invalid .fieldnote{display:block;}
+
+  /* direction cards */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+  .card{position:relative;display:block;cursor:pointer;}
+  .card input{position:absolute;opacity:0;width:0;height:0;}
+  .card .body{
+    border:1px solid var(--line);
+    background:var(--panel);
+    border-radius:10px;
+    padding:12px 13px;
+    transition:border-color .15s,background .15s;
+    height:100%;
+  }
+  .card .t{font-size:14px;font-weight:600;display:block;}
+  .card .d{
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:10.5px;color:var(--ink-faint);letter-spacing:.02em;
+    display:block;margin-top:4px;
+  }
+  .card:hover .body{border-color:#3A3646;}
+  .card input:checked + .body{
+    border-color:var(--ametist);
+    background:var(--ametist-wash);
+  }
+  .card input:checked + .body .d{color:var(--ametist-soft);}
+  .card input:focus-visible + .body{outline:2px solid var(--ametist-soft);outline-offset:2px;}
+
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{cursor:pointer;}
+  .chip input{position:absolute;opacity:0;width:0;height:0;}
+  .chip .body{
+    border:1px solid var(--line);
+    background:var(--panel);
+    border-radius:999px;
+    padding:7px 14px;
+    font-size:13px;
+    display:inline-block;
+    transition:border-color .15s,background .15s,color .15s;
+  }
+  .chip:hover .body{border-color:#3A3646;}
+  .chip input:checked + .body{
+    border-color:var(--ametist);background:var(--ametist-wash);color:var(--ametist-soft);
+  }
+  .chip input:focus-visible + .body{outline:2px solid var(--ametist-soft);outline-offset:2px;}
+
+  /* skills */
+  .skill{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:11px 0;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .skill:last-of-type{border-bottom:0;}
+  .skill .sname{font-size:14px;}
+  .levels{display:flex;gap:4px;flex-shrink:0;}
+  .lv{cursor:pointer;}
+  .lv input{position:absolute;opacity:0;width:0;height:0;}
+  .lv .body{
+    display:block;
+    transform:skewX(var(--skew));
+    border:1px solid var(--line);
+    background:var(--panel);
+    padding:5px 0;
+    width:52px;
+    text-align:center;
+    transition:border-color .12s,background .12s,color .12s;
+  }
+  .lv .body i{
+    display:block;
+    transform:skewX(calc(var(--skew) * -1));
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-style:normal;font-size:10px;letter-spacing:.03em;color:var(--ink-faint);
+    text-transform:uppercase;
+  }
+  .lv:hover .body{border-color:#3A3646;}
+  .lv input:checked + .body{background:var(--ametist);border-color:var(--ametist);}
+  .lv input:checked + .body i{color:#120C1A;font-weight:500;}
+  .lv input:focus-visible + .body{outline:2px solid var(--ametist-soft);outline-offset:2px;}
+
+  .legend{
+    display:flex;gap:10px;flex-wrap:wrap;
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:10.5px;color:var(--ink-faint);letter-spacing:.03em;
+    margin-bottom:6px;text-transform:uppercase;justify-content:flex-end;
+  }
+
+  .extra-row{display:flex;gap:8px;margin-top:10px;align-items:center;}
+  .extra-row input[type=text]{flex:1;}
+  .extra-row select{width:150px;flex-shrink:0;}
+  .ghost{
+    margin-top:12px;width:100%;
+    background:transparent;border:1px dashed var(--line);
+    color:var(--ametist-soft);border-radius:9px;
+    padding:10px 14px;font-size:13px;font-family:inherit;cursor:pointer;
+    transition:border-color .15s;
+  }
+  .ghost:hover{border-color:var(--ametist);}
+
+  /* submit — border beam panel */
+  .send{margin-top:26px;}
+  .beam{
+    position:relative;
+    isolation:isolate;
+    border:1px solid var(--line-soft);
+    background:var(--matte);
+    border-radius:16px;
+    padding:22px;
+  }
+  .beam-ring,.beam-glow{
+    position:absolute;
+    inset:-1px;
+    border-radius:16px;
+    pointer-events:none;
+    background:conic-gradient(from var(--beam-a,0deg),
+      transparent 0deg,
+      rgba(153,102,204,.05) 18deg,
+      rgba(153,102,204,.55) 46deg,
+      #C4A6EC 56deg,
+      #F0E5FF 60deg,
+      transparent 63deg,
+      transparent 198deg,
+      rgba(153,102,204,.05) 216deg,
+      rgba(153,102,204,.5) 244deg,
+      #C4A6EC 254deg,
+      #F0E5FF 258deg,
+      transparent 261deg,
+      transparent 360deg);
+  }
+  .beam-ring{
+    padding:2px;
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    mask-composite:exclude;
+  }
+  .beam-glow{filter:blur(15px);opacity:.32;z-index:-1;}
+  @media (forced-colors:active){
+    .beam-ring,.beam-glow{display:none;}
+    .beam{border-color:CanvasText;}
+  }
+  .send-btn{
+    width:100%;
+    background:var(--ametist);
+    color:#0D0812;
+    border:none;border-radius:10px;
+    font-family:Archivo,sans-serif;font-weight:700;font-size:15.5px;
+    letter-spacing:.01em;
+    padding:16px 20px;cursor:pointer;
+    transition:filter .15s,transform .06s;
+  }
+  .send-btn:hover{filter:brightness(1.09);}
+  .send-btn:active{transform:translateY(1px);}
+  .alt-btn{
+    width:100%;margin-top:9px;
+    background:transparent;color:var(--ink-dim);
+    border:1px solid var(--line);border-radius:10px;
+    font-family:inherit;font-size:13.5px;padding:11px 16px;cursor:pointer;
+    transition:border-color .15s,color .15s;
+  }
+  .alt-btn:hover{border-color:#3A3646;color:var(--ink);}
+  .send .note{
+    margin:14px 0 0;font-size:12.5px;color:var(--ink-faint);text-align:center;line-height:1.6;
+  }
+  .send .note strong{color:var(--ink-dim);font-weight:500;}
+
+  .banner{
+    display:none;
+    border:1px solid rgba(232,112,95,.4);
+    background:rgba(232,112,95,.08);
+    color:var(--alert);
+    border-radius:10px;padding:11px 14px;font-size:13.5px;margin-bottom:14px;
+  }
+  .banner.on{display:block;}
+  .banner.ok{
+    border-color:rgba(153,102,204,.45);
+    background:var(--ametist-wash);
+    color:var(--ametist-soft);
+  }
+
+  footer{
+    margin-top:34px;padding-top:20px;border-top:1px solid var(--line-soft);
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:10.5px;color:#3F3B4A;letter-spacing:.07em;text-transform:uppercase;
+  }
+
+  @media (max-width:600px){
+    .hero{grid-template-columns:1fr;gap:18px;padding:28px 0 30px;}
+    .mark{order:-1;justify-self:start;width:96px;}
+    .pair,.cards{grid-template-columns:1fr;}
+    .section{padding:20px 16px;}
+    .skill{flex-direction:column;align-items:flex-start;gap:9px;}
+    .levels{width:100%;}
+    .lv{flex:1;}
+    .lv .body{width:100%;}
+    .legend{justify-content:flex-start;}
+    .extra-row{flex-direction:column;align-items:stretch;}
+    .extra-row select{width:100%;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div id="rail"></div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-copy">
+      <h1><span class="shimmer" id="shimmer">SkyEngineX</span></h1>
+      <p>Kendine ve bize katacağın vizyon için çok heyecanlıyız — başvurunu sabırsızlıkla bekliyoruz!</p>
+    </div>
+    <div class="mark" role="img" aria-label="SkyEngineX">
+      <svg viewBox="0 0 416 388" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+        <path d="M144 0h110L56 198 1 144z"/>
+        <path d="M197 107 304 0h110L307 107z"/>
+        <path d="M89 187l55-55h160l55 55z"/>
+        <path d="M161 387 360 188l55 55-144 144z"/>
+        <path d="M57 200h269l-55 55H112z"/>
+        <path d="M1 387 108 280h110L111 387z"/>
+      </svg>
+    </div>
+  </header>
+
+  <form id="form" novalidate>
+
+    <div class="banner" id="banner" role="alert"></div>
+
+    <!-- 1 -->
+    <section class="section">
+      <div class="sec-head">
+        <div class="tally"><b>1</b></div>
+        <div>
+          <h2>Kişisel bilgiler</h2>
+          <p>Sana nasıl ulaşacağımız ve nerede okuduğun.</p>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="field" data-req>
+          <label class="lab" for="adSoyad">İsim soyisim<span class="star">*</span></label>
+          <input type="text" id="adSoyad" name="adSoyad" placeholder="Ör. Ahmet Yılmaz" autocomplete="name">
+          <div class="fieldnote">Bu alan gerekli.</div>
+        </div>
+        <div class="field" data-req>
+          <label class="lab" for="email">E-posta<span class="star">*</span></label>
+          <input type="email" id="email" name="email" placeholder="ornek@mail.com" autocomplete="email">
+          <div class="fieldnote">Geçerli bir e-posta yaz.</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="field" data-req>
+          <label class="lab" for="telefon">Telefon<span class="star">*</span></label>
+          <input type="tel" id="telefon" name="telefon" placeholder="05xx xxx xx xx" autocomplete="tel">
+          <div class="fieldnote">Bu alan gerekli.</div>
+        </div>
+        <div class="field" data-req>
+          <label class="lab" for="sehir">Yaşadığın şehir<span class="star">*</span></label>
+          <input type="text" id="sehir" name="sehir" placeholder="Ör. İstanbul">
+          <div class="fieldnote">Bu alan gerekli.</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="field" data-req>
+          <label class="lab" for="universite">Okuduğun üniversite<span class="star">*</span></label>
+          <input type="text" id="universite" name="universite" placeholder="Ör. İSTÜN">
+          <div class="fieldnote">Bu alan gerekli.</div>
+        </div>
+        <div class="field" data-req>
+          <label class="lab" for="bolum">Bölüm<span class="star">*</span></label>
+          <input type="text" id="bolum" name="bolum" placeholder="Ör. Bilgisayar Mühendisliği">
+          <div class="fieldnote">Bu alan gerekli.</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="field" data-req>
+          <label class="lab" for="sinif">Sınıf<span class="star">*</span></label>
+          <select id="sinif" name="sinif">
+            <option value="">Seç</option>
+            <option>Hazırlık</option>
+            <option>1. sınıf</option>
+            <option>2. sınıf</option>
+            <option>3. sınıf</option>
+            <option>4. sınıf</option>
+            <option>Mezun</option>
+            <option>Diğer</option>
+          </select>
+          <div class="fieldnote">Bu alan gerekli.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="section">
+      <div class="sec-head">
+        <div class="tally"><b>2</b></div>
+        <div>
+          <h2>İlerlemek istediğin alan</h2>
+          <p>Şu an ne bildiğinden çok, hangi yöne gittiğin bizim için belirleyici.</p>
+        </div>
+      </div>
+
+      <div class="field" data-req data-group="alan">
+        <label class="lab">Ana alanın<span class="star">*</span> <span class="opt">bir tane seç</span></label>
+        <div class="cards" id="alanCards" role="radiogroup" aria-label="Ana alan"></div>
+        <div class="fieldnote">Bir alan seç.</div>
+      </div>
+
+      <div class="field">
+        <label class="lab">Ayrıca ilgilendiğin alanlar<span class="opt">birden fazla seçebilirsin</span></label>
+        <div class="chips" id="ilgiChips"></div>
+      </div>
+
+      <div class="field" data-req>
+        <label class="lab" for="nedenAlan">Neden bu alan ve şu an bu alanda ne öğreniyorsun?<span class="star">*</span></label>
+        <textarea id="nedenAlan" name="nedenAlan" placeholder="Ör. AI/ML'den ilerliyorum; şu an LoRA ile fine-tune ve PyTorch çalışıyorum, sıradaki hedefim modeli cihaz üstünde çalıştırmak..."></textarea>
+        <div class="fieldnote">Bu alan gerekli.</div>
+      </div>
+
+      <div class="field">
+        <label class="lab" for="hedef">1 yıl sonra kendini nerede görüyorsun?<span class="opt">opsiyonel</span></label>
+        <textarea id="hedef" name="hedef" style="min-height:80px" placeholder="Kısaca yaz."></textarea>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="section">
+      <div class="sec-head">
+        <div class="tally"><b>3</b></div>
+        <div>
+          <h2>Proje deneyimi</h2>
+          <p>Yer aldığın projeler ve karşılaştığın zorluklar.</p>
+        </div>
+      </div>
+
+      <div class="field" data-req>
+        <label class="lab" for="projeler">Hangi projelerde yer aldın?<span class="star">*</span></label>
+        <textarea id="projeler" name="projeler" placeholder="Proje adı, kısaca ne yaptığın, hangi teknolojileri kullandığın..."></textarea>
+        <div class="fieldnote">Bu alan gerekli.</div>
+      </div>
+
+      <div class="field" data-req>
+        <label class="lab" for="sorunlar">Bu projelerde hangi sorunlarla karşılaştın ve nasıl çözdün?<span class="star">*</span></label>
+        <textarea id="sorunlar" name="sorunlar" placeholder="Karşılaştığın teknik/ekip içi zorluk, çözüm yaklaşımın ve sonucu..."></textarea>
+        <div class="fieldnote">Bu alan gerekli.</div>
+      </div>
+
+      <div class="pair">
+        <div class="field">
+          <label class="lab" for="github">GitHub<span class="opt">opsiyonel</span></label>
+          <input type="url" id="github" name="github" placeholder="github.com/kullanici">
+        </div>
+        <div class="field">
+          <label class="lab" for="linkedin">LinkedIn / portfolyo<span class="opt">opsiyonel</span></label>
+          <input type="url" id="linkedin" name="linkedin" placeholder="linkedin.com/in/kullanici">
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="section">
+      <div class="sec-head">
+        <div class="tally"><b>4</b></div>
+        <div>
+          <h2>Yetkinlikler</h2>
+          <p>Bildiğin alanlar için seviyeni işaretle. Bilmediklerini boş bırakabilirsin.</p>
+        </div>
+      </div>
+
+      <div class="legend" aria-hidden="true">
+        <span>Yok</span><span>Başlangıç</span><span>Orta</span><span>İleri</span>
+      </div>
+
+      <div id="skillList"></div>
+
+      <div id="extraSkills"></div>
+      <button type="button" class="ghost" id="addSkill">+ Listede olmayan bir yetenek ekle</button>
+    </section>
+
+    <!-- 5 -->
+    <section class="section">
+      <div class="sec-head">
+        <div class="tally"><b>5</b></div>
+        <div>
+          <h2>Ek notlar</h2>
+          <p>Eklemek istediğin başka bir şey varsa.</p>
+        </div>
+      </div>
+      <div class="field">
+        <label class="lab" for="ekNotlar">Notun<span class="opt">opsiyonel</span></label>
+        <textarea id="ekNotlar" name="ekNotlar" placeholder="Eklemek istediğin herhangi bir şey..."></textarea>
+      </div>
+    </section>
+
+    <div class="send">
+      <div class="beam" id="sendPanel">
+        <div class="beam-glow" aria-hidden="true"></div>
+        <div class="beam-ring" aria-hidden="true"></div>
+        <button type="submit" class="send-btn">Başvuruyu gönder</button>
+        <button type="button" class="alt-btn" id="copyBtn">Cevapları panoya kopyala</button>
+        <p class="note">Gönder'e bastığında mail programın açılır ve cevapların <strong>hello@skyenginex.com</strong> adresine hazır hali yazılır — senin tek yapman gereken göndermek.</p>
+      </div>
+    </div>
+  </form>
+
+  <footer>
+    <span>SkyEngineX</span>
+  </footer>
+</div>
+
+<script>
+/* ---------------------------------------------------------------
+   AYARLAR — backend ekibi için tek dokunma noktası
+   FORM_ENDPOINT null ise form mailto ile çalışır.
+   Bir URL verilirse cevaplar oraya JSON olarak POST edilir.
+   --------------------------------------------------------------- */
+const TARGET_EMAIL  = "hello@skyenginex.com";
+const FORM_ENDPOINT = null; // ör. "https://api.skyenginex.com/basvuru"
+
+const ALANLAR = [
+  ["AI / ML",              "model, fine-tune, LLM"],
+  ["Backend",              "api, sunucu, veritabanı"],
+  ["Mobil",                "android, kotlin, flutter"],
+  ["Frontend / Web",       "react, next.js, arayüz"],
+  ["UI/UX & Tasarım",      "figma, tasarım sistemi"],
+  ["Otomasyon & Agent",    "n8n, mcp, iş akışları"],
+  ["Veri",                 "analiz, pipeline, sql"],
+  ["Oyun geliştirme",      "unity, unreal, godot"],
+  ["Sosyal medya & içerik","içerik, topluluk, marka"],
+  ["Henüz netleşmedi",     "keşfetme aşamasındayım"]
+];
+
+const SKILLS = [
+  "React","Flutter","Kotlin / Android","Python","PyTorch / TensorFlow",
+  "Claude","Gemini","MCP (Model Context Protocol)","n8n","REST API",
+  "SQL / Veritabanı","Git & GitHub","UI/UX (Figma vb.)","Backend (Spring Boot / Ktor)"
+];
+
+const LEVELS = ["Yok","Başlangıç","Orta","İleri"];
+
+/* --- alan kartları --- */
+const cardWrap = document.getElementById("alanCards");
+ALANLAR.forEach(([ad, aciklama], i) => {
+  const l = document.createElement("label");
+  l.className = "card";
+  l.innerHTML =
+    '<input type="radio" name="alan" value="' + ad + '">' +
+    '<span class="body"><span class="t">' + ad + '</span><span class="d">' + aciklama + '</span></span>';
+  cardWrap.appendChild(l);
+});
+
+/* --- ilgi çipleri --- */
+const chipWrap = document.getElementById("ilgiChips");
+ALANLAR.slice(0, 9).forEach(([ad]) => {
+  const l = document.createElement("label");
+  l.className = "chip";
+  l.innerHTML = '<input type="checkbox" name="ilgi" value="' + ad + '"><span class="body">' + ad + '</span>';
+  chipWrap.appendChild(l);
+});
+
+/* --- yetkinlik satırları --- */
+const skillWrap = document.getElementById("skillList");
+SKILLS.forEach((s, i) => {
+  const row = document.createElement("div");
+  row.className = "skill";
+  let html = '<span class="sname">' + s + '</span><span class="levels">';
+  LEVELS.forEach(lv => {
+    html += '<label class="lv"><input type="radio" name="skill_' + i + '" value="' + lv + '" data-skill="' + s + '">' +
+            '<span class="body"><i>' + lv + '</i></span></label>';
+  });
+  html += '</span>';
+  row.innerHTML = html;
+  skillWrap.appendChild(row);
+});
+
+/* --- ek yetenek --- */
+document.getElementById("addSkill").addEventListener("click", () => {
+  const row = document.createElement("div");
+  row.className = "extra-row";
+  let opts = '<option value="">Seviye</option>';
+  LEVELS.forEach(lv => { opts += '<option>' + lv + '</option>'; });
+  row.innerHTML = '<input type="text" class="ex-name" placeholder="Yetenek adı (ör. Docker)">' +
+                  '<select class="ex-level">' + opts + '</select>';
+  document.getElementById("extraSkills").appendChild(row);
+  row.querySelector(".ex-name").focus();
+});
+
+/* --- ilerleme çubuğu --- */
+const form = document.getElementById("form");
+const rail = document.getElementById("rail");
+function required(){ return Array.from(document.querySelectorAll("[data-req]")); }
+function filled(f){
+  if (f.dataset.group === "alan") return !!form.querySelector('input[name="alan"]:checked');
+  const el = f.querySelector("input,select,textarea");
+  if (!el) return false;
+  if (el.type === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+  return el.value.trim() !== "";
+}
+function updateRail(){
+  const r = required();
+  const done = r.filter(filled).length;
+  rail.style.width = Math.round(done / r.length * 100) + "%";
+}
+form.addEventListener("input", updateRail);
+form.addEventListener("change", e => {
+  updateRail();
+  const f = e.target.closest("[data-req]");
+  if (f && filled(f)) f.classList.remove("invalid");
+});
+updateRail();
+
+/* --- cevapları metne çevir --- */
+function collect(){
+  const v = id => (document.getElementById(id).value || "").trim();
+  const alanEl = form.querySelector('input[name="alan"]:checked');
+  const ilgi = Array.from(form.querySelectorAll('input[name="ilgi"]:checked')).map(i => i.value);
+
+  const skills = [];
+  form.querySelectorAll('.lv input:checked').forEach(i => {
+    skills.push("- " + i.dataset.skill + ": " + i.value);
+  });
+  document.querySelectorAll(".extra-row").forEach(r => {
+    const n = r.querySelector(".ex-name").value.trim();
+    const l = r.querySelector(".ex-level").value;
+    if (n && l) skills.push("- " + n + ": " + l);
+  });
+
+  return {
+    adSoyad: v("adSoyad"), email: v("email"), telefon: v("telefon"), sehir: v("sehir"),
+    universite: v("universite"), bolum: v("bolum"), sinif: v("sinif"),
+    alan: alanEl ? alanEl.value : "", ilgi: ilgi,
+    nedenAlan: v("nedenAlan"), hedef: v("hedef"),
+    projeler: v("projeler"), sorunlar: v("sorunlar"),
+    github: v("github"), linkedin: v("linkedin"),
+    yetenekler: skills, ekNotlar: v("ekNotlar")
+  };
+}
+
+function asText(d){
+  return [
+    "İSİM SOYİSİM: " + d.adSoyad,
+    "E-POSTA: " + d.email,
+    "TELEFON: " + d.telefon,
+    "ŞEHİR: " + d.sehir,
+    "ÜNİVERSİTE: " + d.universite,
+    "BÖLÜM: " + d.bolum,
+    "SINIF: " + d.sinif,
+    "",
+    "ANA ALAN: " + d.alan,
+    "İLGİ ALANLARI: " + (d.ilgi.length ? d.ilgi.join(", ") : "(belirtilmedi)"),
+    "",
+    "NEDEN BU ALAN / ŞU AN NE ÖĞRENİYOR:",
+    d.nedenAlan,
+    d.hedef ? "\n1 YIL HEDEFİ:\n" + d.hedef : null,
+    "",
+    "YER ALDIĞI PROJELER:",
+    d.projeler,
+    "",
+    "KARŞILAŞILAN SORUNLAR VE ÇÖZÜMLERİ:",
+    d.sorunlar,
+    d.github ? "\nGITHUB: " + d.github : null,
+    d.linkedin ? "LINKEDIN / PORTFOLYO: " + d.linkedin : null,
+    "",
+    "YETENEKLER:",
+    d.yetenekler.length ? d.yetenekler.join("\n") : "(belirtilmedi)",
+    d.ekNotlar ? "\nEK NOTLAR:\n" + d.ekNotlar : null
+  ].filter(Boolean).join("\n");
+}
+
+/* --- doğrulama --- */
+const banner = document.getElementById("banner");
+function validate(){
+  let first = null;
+  required().forEach(f => {
+    if (filled(f)) { f.classList.remove("invalid"); }
+    else { f.classList.add("invalid"); if (!first) first = f; }
+  });
+  if (first){
+    banner.textContent = "Eksik alanlar var. İşaretli yerleri doldur, sonra tekrar gönder.";
+    banner.className = "banner on";
+    first.scrollIntoView({ block: "center", behavior: "smooth" });
+    const el = first.querySelector("input,select,textarea");
+    if (el) el.focus({ preventScroll: true });
+    return false;
+  }
+  banner.className = "banner";
+  return true;
+}
+
+/* --- gönder --- */
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!validate()) return;
+  const data = collect();
+
+  if (FORM_ENDPOINT){
+    try{
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error(res.status);
+      banner.textContent = "Başvurun bize ulaştı. En kısa sürede dönüş yapacağız.";
+      banner.className = "banner on ok";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      form.reset(); updateRail();
+      return;
+    } catch(err){
+      banner.textContent = "Gönderim tamamlanmadı. Mail programın açılıyor; oradan gönderebilirsin.";
+      banner.className = "banner on";
+    }
+  }
+
+  const subject = "SkyEngineX Başvuru — " + data.adSoyad + (data.alan ? " (" + data.alan + ")" : "");
+  window.location.href = "mailto:" + TARGET_EMAIL +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(asText(data));
+});
+
+/* --- başlıktaki gradyan süpürme (gradient shimmer) --- */
+(function(){
+  const el = document.getElementById("shimmer");
+  if (!el) return;
+
+  const supports = window.CSS && typeof CSS.supports === "function" &&
+    (CSS.supports("background-clip","text") || CSS.supports("-webkit-background-clip","text"));
+  if (!supports){ el.classList.add("plain"); return; }   // metin asla kaybolmasın
+
+  const DURATION = 1450, PAUSE = 1000, SPREAD_PER_CHAR = 3, MAX_SPREAD = 48;
+  const BASE_FONT = 14, MID_RATIO = .72;
+  const EASING = "cubic-bezier(0.45, 0, 0.55, 1)";
+  const chars = el.textContent.trim().length;
+
+  function measure(){
+    const w = el.getBoundingClientRect().width || 96;
+    const fs = parseFloat(getComputedStyle(el).fontSize) || BASE_FONT;
+    const scale = fs / BASE_FONT;
+    const spread = Math.min(chars * SPREAD_PER_CHAR * scale, MAX_SPREAD * scale);
+    const layer = Math.max(1, w + spread * 2);
+    el.style.setProperty("--gs-spread", spread + "px");
+    el.style.setProperty("--gs-spread-mid", (spread * MID_RATIO) + "px");
+    el.style.backgroundSize = layer + "px 100%";
+    return { start: -spread - layer / 2, end: w + spread - layer / 2 };
+  }
+  measure();
+
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (mq.matches || typeof el.animate !== "function") return;  // statik gradyan
+
+  let anim = null, timer = 0, active = true, inView = true, visible = true, idle = true;
+
+  function sweep(){
+    const { start, end } = measure();
+    const next = el.animate(
+      [{ backgroundPosition: start + "px center" }, { backgroundPosition: end + "px center" }],
+      { duration: DURATION, easing: EASING, fill: "forwards" }
+    );
+    if (!active) next.pause();
+    if (anim) anim.cancel();          // biten fill:forwards animasyonları birikmesin
+    anim = next;
+    next.onfinish = () => { timer = setTimeout(sweep, PAUSE); };
+  }
+  function gate(){
+    active = inView && visible && idle;
+    if (anim){ active ? anim.play() : anim.pause(); }
+  }
+
+  if ("IntersectionObserver" in window){
+    new IntersectionObserver(es => {
+      const e = es[es.length - 1];
+      if (e){ inView = e.isIntersecting; gate(); }
+    }, { rootMargin: "160px" }).observe(el);
+  }
+  document.addEventListener("visibilitychange", () => { visible = !document.hidden; gate(); });
+
+  let scrollTimer = 0;
+  window.addEventListener("scroll", () => {
+    idle = false; gate();
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => { idle = true; gate(); }, 120);
+  }, { passive: true });
+
+  window.addEventListener("resize", measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+  sweep();
+})();
+
+/* --- gönder panelindeki dönen ışık (border beam) --- */
+(function(){
+  const panel = document.getElementById("sendPanel");
+  if (!panel) return;
+
+  const IDLE = 42, HOVER = 240, K = 30, D = 11;
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let angle = 137.5, speed = IDLE, target = IDLE, vel = 0, raf = 0, last = 0;
+  let onScreen = true, tabVisible = true;
+
+  const paint = a => panel.style.setProperty("--beam-a", ((a % 360 + 360) % 360).toFixed(2) + "deg");
+  const running = () => !mq.matches && onScreen && tabVisible;
+
+  function frame(now){
+    if (!last) last = now;
+    const dt = Math.min(.05, Math.max(0, (now - last) / 1000));
+    last = now;
+    vel += (K * (target - speed) - D * vel) * dt;   // hızın kendisi yaylı
+    speed += vel * dt;
+    angle += speed * dt;
+    paint(angle);
+    raf = requestAnimationFrame(frame);
+  }
+  function sync(){
+    if (running()){
+      if (!raf){ last = 0; raf = requestAnimationFrame(frame); }
+    } else {
+      if (raf){ cancelAnimationFrame(raf); raf = 0; }
+      if (mq.matches){ angle = 40; speed = target = IDLE; vel = 0; paint(angle); }
+    }
+  }
+
+  if ("IntersectionObserver" in window){
+    new IntersectionObserver(es => { onScreen = es.some(e => e.isIntersecting); sync(); },
+      { threshold: .05 }).observe(panel);
+  }
+  document.addEventListener("visibilitychange", () => {
+    tabVisible = document.visibilityState !== "hidden"; sync();
+  });
+  mq.addEventListener("change", sync);
+
+  panel.addEventListener("pointerenter", () => { target = HOVER; });
+  panel.addEventListener("pointerleave", () => { target = IDLE; });
+  panel.addEventListener("focusin",      () => { target = HOVER; });
+  panel.addEventListener("focusout",     () => { target = IDLE; });
+
+  paint(angle);
+  sync();
+})();
+
+/* --- panoya kopyala --- */
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  const txt = asText(collect());
+  try{
+    await navigator.clipboard.writeText(txt);
+    banner.textContent = "Cevapların panoya kopyalandı.";
+    banner.className = "banner on ok";
+  } catch(err){
+    banner.textContent = "Kopyalanamadı. Tarayıcı pano iznini engelliyor olabilir.";
+    banner.className = "banner on";
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+</script>
+</body>
+</html>
